@@ -30,7 +30,7 @@ blockbench_export（Armature 对象，180°Y 根旋转，结构性保留）
 仓库根目录与 Blender 命令（`set` 只在当前窗口有效）：
 
 ```bat
-cd /d "C:\path\to\ZalithLauncher2\PetLib\tools\rig"
+cd /d "C:\path\to\VoidLauncher2\PetLib\tools\rig"
 set "REPO_ROOT=..\..\.."
 set "BLENDER=blender"
 ```

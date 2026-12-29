@@ -12,6 +12,8 @@ local.properties
 .oauth_client_id.txt
 .store_password.txt
 .key_password.txt
+/VoidLauncher/*.jks
+/VoidLauncher/*.keystore
 .curseforge_api.txt
 LWJGL/build/
 LWJGL/*/build/

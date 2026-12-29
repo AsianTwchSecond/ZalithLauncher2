@@ -54,7 +54,7 @@ jobs:
               arm64) abi="arm64-v8a" ;;
               *) abi="$arch" ;;
             esac
-            cp "$dir/mapping.txt" "./mappings/ZalithLauncher-mapping-${version}${abi:+-$abi}.txt"
+            cp "$dir/mapping.txt" "./mappings/VoidLauncher-mapping-${version}${abi:+-$abi}.txt"
           done
 
           echo "Found $(ls ./mappings/ | wc -l) mapping file(s)"
@@ -71,7 +71,7 @@ jobs:
                 fail=1
               fi
             done
-          done < ZalithLauncher/legal-docs.sha256
+          done < VoidLauncher/legal-docs.sha256
           exit $fail
 
       - name: Upload To Release
