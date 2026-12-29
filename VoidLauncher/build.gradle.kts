@@ -30,7 +30,7 @@ val launcherVersionName = project.findProperty("launcher_version_name") as? Stri
 val defaultOAuthClientID = project.findProperty("oauth_client_id") as? String
 val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? String
 
-val projectArch: String = System.getProperty("arch", "all")
+val projectArch: String = System.getProperty("arch", "arm64")
 
 fun getKeyFromLocal(envKey: String, fileName: String? = null, default: String? = null): String {
     val key = System.getenv(envKey)

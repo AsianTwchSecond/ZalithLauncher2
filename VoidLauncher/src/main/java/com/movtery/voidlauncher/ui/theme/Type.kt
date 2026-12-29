@@ -19,5 +19,44 @@
 package com.movtery.voidlauncher.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
-val AppTypography = Typography()
+private val voxelHeading = FontFamily.Monospace
+
+val AppTypography = Typography().let { typography ->
+    typography.copy(
+        displayLarge = typography.displayLarge.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.5.sp
+        ),
+        displayMedium = typography.displayMedium.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.4.sp
+        ),
+        displaySmall = typography.displaySmall.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.Bold
+        ),
+        headlineLarge = typography.headlineLarge.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.3.sp
+        ),
+        headlineMedium = typography.headlineMedium.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.Bold
+        ),
+        headlineSmall = typography.headlineSmall.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.SemiBold
+        ),
+        titleLarge = typography.titleLarge.copy(
+            fontFamily = voxelHeading,
+            fontWeight = FontWeight.SemiBold
+        )
+    )
+}
