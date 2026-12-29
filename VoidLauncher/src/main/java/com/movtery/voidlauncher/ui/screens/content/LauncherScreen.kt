@@ -20,6 +20,7 @@ package com.movtery.voidlauncher.ui.screens.content
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -37,6 +38,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -225,7 +227,8 @@ fun LauncherScreen(
                             onLaunchGame(version)
                         },
                         onQuickPlayServer = onQuickPlayServer,
-                        onOpenVersionSettings = navigateToVersions
+                        onOpenVersionSettings = navigateToVersions,
+                        onInstallVersion = { backStackViewModel.navigateToDownload() }
                     )
                 }
 
@@ -272,6 +275,7 @@ private fun ContentMenu(
     onLaunchGame: (Version) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
     onOpenVersionSettings: (Version) -> Unit,
+    onInstallVersion: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val ctx = rememberAnimatedContext(isVisible = isVisible)
@@ -285,6 +289,7 @@ private fun ContentMenu(
         HomeGrid(
             state = gridState,
             isVisible = isVisible,
+            onInstallVersion = onInstallVersion,
             modifier = modifier
                 .fillMaxSize()
                 .animated(ctx)
@@ -304,7 +309,7 @@ private fun AccountAvatarRow(
     val account = account0
 
     Row(
-        modifier = modifier.padding(all = 8.dp),
+        modifier = modifier.padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -614,13 +619,21 @@ private fun ActionMenuContent(
                         preferSide = GuideSide.Below
                     ),
                 shape = accShape,
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    ),
+                    border = BorderStroke(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+                    ),
                 onClick = toAccountManageScreen,
             ) {
                 AccountAvatarRow(
                     modifier = Modifier.fillMaxWidth(),
-                    avatarSize = 38.dp,
-                    placeholderSize = 34.dp,
-                    textSpacer = 0.dp,
+                        avatarSize = 44.dp,
+                        placeholderSize = 38.dp,
+                        textSpacer = 2.dp,
                 )
             }
 
@@ -697,6 +710,14 @@ private fun ActionMenuContent(
                         } else {
                             rememberSettingsCardShape(CardPosition.BottomEnd)
                         },
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        ),
+                        border = BorderStroke(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)
+                        ),
                     ) {
                         VersionsContent(
                             modifier = Modifier.fillMaxWidth(),

@@ -415,6 +415,12 @@ fun RendererSettingsScreen(
                                 ) {
                                     Text(stringResource(R.string.settings_renderer_fps_preset_max))
                                 }
+                                FilledTonalButton(
+                                    modifier = Modifier.weight(1f),
+                                    onClick = { applyMobileFpsPreset(45) }
+                                ) {
+                                    Text(stringResource(R.string.settings_renderer_fps_preset_ultra))
+                                }
                             }
                         }
                     }
@@ -461,6 +467,7 @@ private fun applyMobileFpsPreset(resolutionPercent: Int) {
     RendererSettings.resolutionRatio.save(resolutionPercent)
     RendererSettings.sustainedPerformance.save(true)
     RendererSettings.requestMaxRefreshRate.save(true)
+    RendererSettings.vsyncInZink.save(false)
 }
 
 @Composable

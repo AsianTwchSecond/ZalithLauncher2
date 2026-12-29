@@ -30,17 +30,23 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -68,6 +74,7 @@ import com.movtery.cardgrid.ui.CardGrid
 import com.movtery.cardgrid.ui.CardGridAutoScroll
 import com.movtery.voidlauncher.R
 import com.movtery.voidlauncher.setting.LauncherSettings
+import com.movtery.voidlauncher.ui.components.BackgroundCard
 import com.movtery.voidlauncher.ui.screens.content.elements.backgroundGlass
 import com.movtery.voidlauncher.ui.screens.content.home.server.ServerCardManager
 import com.movtery.voidlauncher.ui.screens.content.home.server.ServerCardSettingsHost
@@ -91,6 +98,7 @@ private sealed interface HomeCardOperation {
 fun HomeGrid(
     state: CardGridState,
     isVisible: Boolean,
+    onInstallVersion: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
@@ -224,6 +232,10 @@ fun HomeGrid(
                 }
             }
 
+            if (state.cards.isEmpty()) {
+                EmptyHomeCard(onInstallVersion = onInstallVersion)
+            }
+
             CardGrid(
                 state = state,
                 containerColor = cardColor(),
@@ -265,6 +277,56 @@ fun HomeGrid(
         operation = operation,
         onChange = { operation = it }
     )
+}
+
+@Composable
+private fun EmptyHomeCard(onInstallVersion: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(260.dp)
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        BackgroundCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            influencedByBackground = false,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            ),
+            border = BorderStroke(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp, vertical = 22.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Icon(
+                    modifier = Modifier.size(36.dp),
+                    painter = painterResource(R.drawable.ic_videogame_asset_outlined),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = stringResource(R.string.home_empty_title),
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                Text(
+                    text = stringResource(R.string.home_empty_summary),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Button(onClick = onInstallVersion) {
+                    Text(stringResource(R.string.home_empty_install_action))
+                }
+            }
+        }
+    }
 }
 
 @Composable

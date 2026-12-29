@@ -19,44 +19,35 @@
 package com.movtery.voidlauncher.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-private val voxelHeading = FontFamily.Monospace
+private fun TextStyle.withPixelUiFont(
+    weight: FontWeight = fontWeight ?: FontWeight.Normal
+) = copy(
+    fontFamily = FontFamily.Monospace,
+    fontWeight = weight,
+    letterSpacing = if (fontSize >= 20.sp) 0.35.sp else letterSpacing
+)
 
 val AppTypography = Typography().let { typography ->
     typography.copy(
-        displayLarge = typography.displayLarge.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp
-        ),
-        displayMedium = typography.displayMedium.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.4.sp
-        ),
-        displaySmall = typography.displaySmall.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.Bold
-        ),
-        headlineLarge = typography.headlineLarge.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.3.sp
-        ),
-        headlineMedium = typography.headlineMedium.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.Bold
-        ),
-        headlineSmall = typography.headlineSmall.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.SemiBold
-        ),
-        titleLarge = typography.titleLarge.copy(
-            fontFamily = voxelHeading,
-            fontWeight = FontWeight.SemiBold
-        )
+        displayLarge = typography.displayLarge.withPixelUiFont(FontWeight.Bold),
+        displayMedium = typography.displayMedium.withPixelUiFont(FontWeight.Bold),
+        displaySmall = typography.displaySmall.withPixelUiFont(FontWeight.Bold),
+        headlineLarge = typography.headlineLarge.withPixelUiFont(FontWeight.Bold),
+        headlineMedium = typography.headlineMedium.withPixelUiFont(FontWeight.Bold),
+        headlineSmall = typography.headlineSmall.withPixelUiFont(FontWeight.SemiBold),
+        titleLarge = typography.titleLarge.withPixelUiFont(FontWeight.SemiBold),
+        titleMedium = typography.titleMedium.withPixelUiFont(FontWeight.SemiBold),
+        titleSmall = typography.titleSmall.withPixelUiFont(FontWeight.Medium),
+        bodyLarge = typography.bodyLarge.withPixelUiFont(),
+        bodyMedium = typography.bodyMedium.withPixelUiFont(),
+        bodySmall = typography.bodySmall.withPixelUiFont(),
+        labelLarge = typography.labelLarge.withPixelUiFont(FontWeight.Medium),
+        labelMedium = typography.labelMedium.withPixelUiFont(FontWeight.Medium),
+        labelSmall = typography.labelSmall.withPixelUiFont()
     )
 }

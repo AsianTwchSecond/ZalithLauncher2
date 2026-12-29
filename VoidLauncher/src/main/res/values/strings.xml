@@ -1995,11 +1995,19 @@
     <!-- Title of the one-tap mobile rendering performance presets -->
     <string name="settings_renderer_fps_presets_title">Mobile FPS presets</string>
     <!-- Explains that presets reduce game resolution and change Android performance requests -->
-    <string name="settings_renderer_fps_presets_summary">Presets lower the game render resolution and request sustained performance and the highest display refresh rate. Actual FPS depends on your phone, GPU, renderer, and game; lower resolution looks less sharp.</string>
+    <string name="settings_renderer_fps_presets_summary">Presets lower render resolution, request sustained performance and the highest display refresh rate, and disable Zink VSync. Ultra (45%) is much less sharp. FPS still depends on the phone, renderer, game, and thermal limits.</string>
     <!-- Balanced mobile performance preset button -->
     <string name="settings_renderer_fps_preset_balanced">Balanced (75%)</string>
     <!-- Higher FPS mobile performance preset button -->
     <string name="settings_renderer_fps_preset_max">High FPS (60%)</string>
+    <!-- Most aggressive mobile performance preset; lower resolution sacrifices visual sharpness -->
+    <string name="settings_renderer_fps_preset_ultra">Ultra (45%)</string>
+    <!-- Empty home screen title prompting the user to install their first game version -->
+    <string name="home_empty_title">Your next world starts here</string>
+    <!-- Empty home screen description explaining how to get started -->
+    <string name="home_empty_summary">Install a Minecraft version to add your first world to the launcher.</string>
+    <!-- Button that opens the game version download screen from the empty home screen -->
+    <string name="home_empty_install_action">Browse game versions</string>
     <!-- Switch title in the Renderer tab and in-game menu to request the highest display refresh rate -->
     <string name="settings_renderer_max_refresh_rate_title">Request Max Refresh Rate</string>
     <!-- Summary of the request max refresh rate switch in the Renderer settings tab -->
