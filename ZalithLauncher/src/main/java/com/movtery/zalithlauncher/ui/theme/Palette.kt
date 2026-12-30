@@ -1,19 +1,7 @@
 /*
  * Zalith Launcher 2
- * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
+ * Copyright (C) 2025-2026 MovTery and contributors
+ * Licensed under GPL-3.0-or-later.
  */
 
 package com.movtery.zalithlauncher.ui.theme
@@ -26,53 +14,43 @@ import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.components.influencedByBackgroundColor
 
-/** 应用整体背景的颜色 */
-@Composable
-fun backgroundColor(): Color = MaterialTheme.colorScheme.surfaceContainer
-@Composable
-fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
+private val VoidBackground = Color(0xFF20242D)
+private val VoidSurface = Color(0xFF292F3A)
+private val VoidItem = Color(0xFF343C49)
+private val VoidText = Color(0xFFE8EDF5)
+private val VoidMuted = Color(0xFFABB6C7)
+private val VoidBlue = Color(0xFF398BFF)
 
-/**
- * 卡片背景颜色
- * [androidx.compose.material3.Card]
- * [com.movtery.zalithlauncher.ui.components.BackgroundCard]
- * [androidx.compose.ui.window.Dialog]
- * @param influencedByBackground 是否受背景内容影响，更改自身不透明度
- */
+@Composable
+fun backgroundColor(): Color = VoidBackground
+
+@Composable
+fun onBackgroundColor(): Color = VoidMuted
+
 @Composable
 fun cardColor(
     influencedByBackground: Boolean = true
 ): Color = influencedByBackgroundColor(
-    color = MaterialTheme.colorScheme.surfaceBright,
+    color = VoidSurface,
     enabled = influencedByBackground
 )
+
 @Composable
-fun onCardColor(): Color = MaterialTheme.colorScheme.onSurface
-/**
- * 卡片顶部Title的背景颜色，半透明的surface
- */
+fun onCardColor(): Color = VoidText
+
 @Composable
 fun cardTitleColor(
     alpha: Float = 0.5f
-): Color = MaterialTheme.colorScheme.surface.copy(alpha = alpha)
+): Color = VoidBackground.copy(alpha = alpha)
 
-/**
- * 卡片上的Item的背景颜色
- * @param influencedByBackground 是否受背景内容影响，更改自身不透明度
- */
 @Composable
 fun itemColor(
     influencedByBackground: Boolean = true,
     isDark: Boolean = isLauncherInDarkTheme()
-): Color {
-    return influencedByBackgroundColor(
-        color = if (isDark) {
-            MaterialTheme.colorScheme.surfaceVariant
-        } else {
-            MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
-        },
-        enabled = influencedByBackground
-    )
-}
+): Color = influencedByBackgroundColor(
+    color = VoidItem,
+    enabled = influencedByBackground
+)
+
 @Composable
-fun onItemColor() = MaterialTheme.colorScheme.onSurface
+fun onItemColor(): Color = VoidText
