@@ -1,6 +1,7 @@
+
 /*
  * Zalith Launcher 2
- * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
+ * Copyright (C) 2025-2026 MovTery and contributors
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,7 +14,7 @@
  * See the GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
 package com.movtery.zalithlauncher.ui.screens.content
@@ -60,9 +61,10 @@ import com.movtery.zalithlauncher.ui.screens.content.settings.ControlManageScree
 import com.movtery.zalithlauncher.ui.screens.content.settings.ControlSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.GameSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.GamepadSettingsScreen
-import com.movtery.zalithlauncher.ui.screens.content.settings.JavaManageScreen
+import com.movtery.zalith.zalithlauncher.ui.screens.content.settings.JavaManageScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.LauncherSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.RendererSettingsScreen
+import com.movtery.zalithlauncher.ui.screens.content.voidtools.VoidToolsScreen
 import com.movtery.zalithlauncher.ui.screens.navigateOnce
 import com.movtery.zalithlauncher.ui.screens.onBack
 import com.movtery.zalithlauncher.ui.screens.rememberTransitionSpec
@@ -92,6 +94,7 @@ fun SettingsScreen(
                     key.backStack.navigateOnce(settingKey)
                 }
             )
+
             NavigationUI(
                 key = key,
                 mainScreenKey = backStackViewModel.mainScreen.currentKey,
@@ -109,14 +112,54 @@ fun SettingsScreen(
 }
 
 private val settingItems = listOf(
-    CategoryItem(NormalNavKey.Settings.Renderer, { CategoryIcon(R.drawable.ic_video_settings, R.string.settings_tab_renderer) }, R.string.settings_tab_renderer),
-    CategoryItem(NormalNavKey.Settings.Game, { CategoryIcon(R.drawable.ic_rocket_launch_filled, R.string.settings_tab_game) }, R.string.settings_tab_game),
-    CategoryItem(NormalNavKey.Settings.Control, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control) }, R.string.settings_tab_control),
-    CategoryItem(NormalNavKey.Settings.Gamepad, { CategoryIcon(R.drawable.ic_sports_esports_outlined, R.string.settings_tab_gamepad) }, R.string.settings_tab_gamepad),
-    CategoryItem(NormalNavKey.Settings.Launcher, { CategoryIcon(R.drawable.ic_setting_launcher, R.string.settings_tab_launcher) }, R.string.settings_tab_launcher),
-    CategoryItem(NormalNavKey.Settings.JavaManager, { CategoryIcon(R.drawable.ic_java, R.string.settings_tab_java_manage) }, R.string.settings_tab_java_manage, division = true),
-    CategoryItem(NormalNavKey.Settings.ControlManager, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control_manage) }, R.string.settings_tab_control_manage),
-    CategoryItem(NormalNavKey.Settings.AboutInfo, { CategoryIcon(R.drawable.ic_info_outlined, R.string.settings_tab_info_about) }, R.string.settings_tab_info_about, division = true)
+    CategoryItem(
+        NormalNavKey.Settings.Renderer,
+        { CategoryIcon(R.drawable.ic_video_settings, R.string.settings_tab_renderer) },
+        R.string.settings_tab_renderer
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.Game,
+        { CategoryIcon(R.drawable.ic_rocket_launch_filled, R.string.settings_tab_game) },
+        R.string.settings_tab_game
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.Control,
+        { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control) },
+        R.string.settings_tab_control
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.Gamepad,
+        { CategoryIcon(R.drawable.ic_sports_esports_outlined, R.string.settings_tab_gamepad) },
+        R.string.settings_tab_gamepad
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.Launcher,
+        { CategoryIcon(R.drawable.ic_setting_launcher, R.string.settings_tab_launcher) },
+        R.string.settings_tab_launcher
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.JavaManager,
+        { CategoryIcon(R.drawable.ic_java, R.string.settings_tab_java_manage) },
+        R.string.settings_tab_java_manage,
+        division = true
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.ControlManager,
+        { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control_manage) },
+        R.string.settings_tab_control_manage
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.VoidTools,
+        { CategoryIcon(R.drawable.ic_video_settings, R.string.void_tools) },
+        R.string.void_tools,
+        division = true
+    ),
+    CategoryItem(
+        NormalNavKey.Settings.AboutInfo,
+        { CategoryIcon(R.drawable.ic_info_outlined, R.string.settings_tab_info_about) },
+        R.string.settings_tab_info_about,
+        division = true
+    )
 )
 
 @Composable
@@ -127,8 +170,8 @@ private fun TabMenu(
     navigateTo: (TitledNavKey) -> Unit
 ) {
     val ctx = rememberAnimatedContext(isVisible = isVisible)
-
     val scrollState = rememberScrollState()
+
     Column(
         modifier = modifier
             .fadeEdge(scrollState)
@@ -139,6 +182,7 @@ private fun TabMenu(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(12.dp))
+
         settingItems.forEach { item ->
             if (item.division) {
                 HorizontalDivider(
@@ -184,6 +228,7 @@ private fun NavigationUI(
 ) {
     val backStack = key.backStack
     val stackTopKey = backStack.lastOrNull()
+
     LaunchedEffect(stackTopKey) {
         onCurrentKeyChange(stackTopKey)
     }
@@ -199,46 +244,97 @@ private fun NavigationUI(
             transitionSpec = rememberTransitionSpec(),
             popTransitionSpec = rememberTransitionSpec(),
             entryProvider = entryProvider {
+
                 entry<NormalNavKey.Settings.Renderer> {
-                    RendererSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)
+                    RendererSettingsScreen(
+                        key,
+                        settingsScreenKey,
+                        mainScreenKey,
+                        eventViewModel
+                    )
                 }
+
                 entry<NormalNavKey.Settings.Game> {
-                    GameSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)
+                    GameSettingsScreen(
+                        key,
+                        settingsScreenKey,
+                        mainScreenKey,
+                        eventViewModel
+                    )
                 }
+
                 entry<NormalNavKey.Settings.Control> {
-                    ControlSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel, submitError)
+                    ControlSettingsScreen(
+                        key,
+                        settingsScreenKey,
+                        mainScreenKey,
+                        eventViewModel,
+                        submitError
+                    )
                 }
+
                 entry<NormalNavKey.Settings.Gamepad> {
-                    GamepadSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)
+                    GamepadSettingsScreen(
+                        key,
+                        settingsScreenKey,
+                        mainScreenKey,
+                        eventViewModel
+                    )
                 }
+
                 entry<NormalNavKey.Settings.Launcher> {
                     LauncherSettingsScreen(
                         key = key,
                         settingsScreenKey = settingsScreenKey,
                         mainScreenKey = mainScreenKey,
-                        submitError = submitError,
+                        submitError = submitError
                     )
                 }
+
                 entry<NormalNavKey.Settings.JavaManager> {
-                    JavaManageScreen(key, settingsScreenKey, mainScreenKey, eventViewModel, submitError)
+                    JavaManageScreen(
+                        key,
+                        settingsScreenKey,
+                        mainScreenKey,
+                        eventViewModel,
+                        submitError
+                    )
                 }
+
                 entry<NormalNavKey.Settings.ControlManager> {
-                    ControlManageScreen(key, settingsScreenKey, mainScreenKey, eventViewModel, submitError)
+                    ControlManageScreen(
+                        key,
+                        settingsScreenKey,
+                        mainScreenKey,
+                        eventViewModel,
+                        submitError
+                    )
                 }
+
+                entry<NormalNavKey.Settings.VoidTools> {
+                    VoidToolsScreen()
+                }
+
                 entry<NormalNavKey.Settings.AboutInfo> {
                     AboutInfoScreen(
                         key = key,
                         settingsScreenKey = settingsScreenKey,
                         mainScreenKey = mainScreenKey,
                         checkUpdate = {
-                            eventViewModel.sendEvent(EventViewModel.Event.CheckUpdate)
+                            eventViewModel.sendEvent(
+                                EventViewModel.Event.CheckUpdate
+                            )
                         },
                         onViewSponsors = {
-                            eventViewModel.sendEvent(EventViewModel.Event.ShowSponsors)
+                            eventViewModel.sendEvent(
+                                EventViewModel.Event.ShowSponsors
+                            )
                         },
                         openLicense = openLicenseScreen,
                         openLink = { url ->
-                            eventViewModel.sendEvent(EventViewModel.Event.OpenLink(url))
+                            eventViewModel.sendEvent(
+                                EventViewModel.Event.OpenLink(url)
+                            )
                         }
                     )
                 }
