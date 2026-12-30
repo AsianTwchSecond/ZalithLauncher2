@@ -1,0 +1,6 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Name of the Void Launcher tools settings category. -->
+    <string name="void_tools">VOID TOOLS</string>
+</resources>
